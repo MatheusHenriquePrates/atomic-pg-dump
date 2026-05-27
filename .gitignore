@@ -1,0 +1,12 @@
+backups/
+logs/
+*.sql
+*.sql.gz
+*.dump
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.swp
+.DS_Store

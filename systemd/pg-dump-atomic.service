@@ -1,0 +1,14 @@
+[Unit]
+Description=Atomic PostgreSQL dump (one-shot)
+Documentation=https://github.com/MatheusHenriquePrates/atomic-pg-dump
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=postgres
+EnvironmentFile=/etc/atomic-pg-dump.env
+WorkingDirectory=/var/lib/atomic-pg-dump
+ExecStart=/usr/local/bin/pg-dump-atomic.sh
+StandardOutput=journal
+StandardError=journal

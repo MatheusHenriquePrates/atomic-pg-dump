@@ -1,0 +1,14 @@
+[Unit]
+Description=Run atomic-pg-dump daily at 04:00 local time
+Documentation=https://github.com/MatheusHenriquePrates/atomic-pg-dump
+
+[Timer]
+# Run once a day at 04:00 local time. AccuracySec=1min so we don't drift.
+OnCalendar=*-*-* 04:00:00
+AccuracySec=1min
+# If the machine was off at 04:00, run as soon as it boots.
+Persistent=true
+Unit=pg-dump-atomic.service
+
+[Install]
+WantedBy=timers.target
